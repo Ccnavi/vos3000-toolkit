@@ -1,0 +1,14 @@
+[Unit]
+Description=Ensure emp kernel module is loaded after kernel settles
+Requires=empd.service network-online.target
+After=empd.service network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+User=root
+ExecStart=/usr/local/sbin/emp-stable-load.sh
+TimeoutStartSec=180
+
+[Install]
+WantedBy=multi-user.target
